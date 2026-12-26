@@ -10,8 +10,8 @@ https://github.com/itsF4LCON
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APS Edge Anti-Phishing API — Ran Geerts (F4LCON)</title>
-  <meta name="description" content="APS Edge API by Ran Geerts (F4LCON) — sub-second phishing URL detection on Cloudflare Workers (~100 ms cached, ~500 ms cold) with free instant API keys.">
+  <title>APS API — Ran Geerts (F4LCON)</title>
+  <meta name="description" content="APS phishing URL detection API by Ran Geerts (F4LCON). Sub-second edge scans with free instant API keys.">
   <meta name="author" content="Ran Geerts">
   <meta name="theme-color" content="#111513">
   <link rel="canonical" href="https://rangeerts.me/aps-api">
@@ -21,16 +21,16 @@ https://github.com/itsF4LCON
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ran Geerts (F4LCON)">
-  <meta property="og:title" content="APS Edge Anti-Phishing API — Ran Geerts (F4LCON)">
-  <meta property="og:description" content="Cloudflare Workers edge phishing URL detection API (~100 ms cached) by Ran Geerts (F4LCON).">
+  <meta property="og:title" content="APS API — Ran Geerts (F4LCON)">
+  <meta property="og:description" content="Phishing URL detection API with free instant API keys by Ran Geerts (F4LCON).">
   <meta property="og:url" content="https://rangeerts.me/aps-api">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./theme.css">
-  <link rel="stylesheet" href="./tailwind.css">
-  <link rel="stylesheet" href="./css/aps-api.css">
+  <link rel="stylesheet" href="./theme.css?v=6">
+  <link rel="stylesheet" href="./tailwind.css?v=5">
+  <link rel="stylesheet" href="./css/aps-api.css?v=2">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -48,92 +48,72 @@ https://github.com/itsF4LCON
         </nav>
       </header>
 
-      <div id="main-content" class="p-6 sm:p-10 space-y-14 flex-grow max-w-4xl">
+      <div id="main-content" class="p-6 sm:p-10 space-y-10 flex-grow">
 
-        <section class="space-y-4">
-          <div class="note-label">API ACCESS // EDGE V1.0</div>
-          <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">APS Edge API.</h1>
-          <p class="text-sm sm:text-base text-[#3f3e3b] font-light leading-relaxed max-w-2xl">
-            Phishing URL detection on Cloudflare's edge: about 100 ms for a URL it has seen, about half a second for a new one.
-            The browser extension works out of the box — no key needed. Direct API access for your own projects requires a key.
-          </p>
-          <div class="flex flex-wrap gap-2.5 pt-1">
-            <a href="#get-key" class="mono-btn-solid">Generate Free Key ↓</a>
-            <a href="https://github.com/itsF4LCON/aps" target="_blank" rel="noopener" class="mono-btn">View Source ↗</a>
+        <section class="flex flex-wrap items-end justify-between gap-4">
+          <h1 class="font-editorial text-4xl sm:text-6xl tracking-tight text-[#141413] leading-[1.02]">
+            APS API
+          </h1>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="./projects.html#aps-demo" class="mono-btn">Try Demo &gt;</a>
+            <a href="https://github.com/itsF4LCON/aps" target="_blank" rel="noopener" class="mono-btn-solid">View Source ↗</a>
           </div>
         </section>
 
-        <section class="space-y-5">
-          <div class="note-label border-b border-[#e2dfd7] pb-2">01 // ARCHITECTURE</div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#e2dfd7] border border-[#e2dfd7]">
-            <div class="p-5 bg-[#fbfaf7] space-y-2">
-              <div class="note-label">01</div>
-              <h2 class="text-sm font-medium text-[#141413]">URL Signals</h2>
-              <p class="text-xs text-[#3f3e3b] font-light leading-relaxed">Brand lookalikes, homoglyphs, combosquats, shared hosting and domain age from RDAP, each with a weight. Every verdict lists its reasons.</p>
+        <section id="get-key" class="api-key-card scroll-mt-10">
+          <div class="api-key-bar">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h2 class="font-editorial text-2xl sm:text-3xl text-[#141413] leading-none">API Key</h2>
+              <span class="note-label">Free · 30 req/min per IP</span>
             </div>
-            <div class="p-5 bg-[#fbfaf7] space-y-2">
-              <div class="note-label">02</div>
-              <h2 class="text-sm font-medium text-[#141413]">Feed &amp; AI</h2>
-              <p class="text-xs text-[#3f3e3b] font-light leading-relaxed">Checks the OpenPhish feed, then asks Llama 3.1 on Workers AI about URLs the signals can't decide. Clean results are re-checked after 6 hours, flagged ones after 7 days.</p>
-            </div>
-            <div class="p-5 bg-[#fbfaf7] space-y-2">
-              <div class="note-label">03</div>
-              <h2 class="text-sm font-medium text-[#141413]">Edge Response</h2>
-              <p class="text-xs text-[#3f3e3b] font-light leading-relaxed">Runs in the nearest Cloudflare location. Measured from Belgium: about 100 ms for a cached URL, 0.5 to 0.7 s for a new one.</p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" id="copy-btn" class="mono-btn hidden"><span>Copy Key</span></button>
+              <button type="button" id="generate-btn" class="mono-btn-solid">
+                <span id="generate-label">Generate Key</span>
+              </button>
             </div>
           </div>
+          <div id="key-box" class="hidden" role="status" aria-live="polite"></div>
+          <div id="key-warn" class="note-label text-[#c2410c] hidden">Shown once, save it</div>
+          <div id="key-error" class="hidden text-xs font-mono text-red-700" role="alert"></div>
         </section>
 
-        <section class="space-y-5">
-          <div class="note-label border-b border-[#e2dfd7] pb-2">02 // API REFERENCE</div>
-          <div class="border border-[#e2dfd7] p-6 space-y-5 bg-[#f4f2ec]/40">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="font-mono text-xs bg-[#141413] text-[#fbfaf7] px-2.5 py-1">POST</span>
-              <span class="font-mono text-sm text-[#141413] break-all">https://api.rangeerts.me/scan</span>
+        <section class="border border-[#e2dfd7] bg-[#fbfaf7]">
+          <div class="api-endpoint-bar">
+            <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+              <span class="font-mono text-xs bg-[#141413] text-[#fbfaf7] px-2.5 py-1 shrink-0">POST</span>
+              <code class="font-mono text-xs sm:text-sm text-[#141413] break-all">https://api.rangeerts.me/scan</code>
             </div>
-            <p class="text-sm text-[#3f3e3b] font-light">
-              Scans a URL and returns a verdict. Requires an <code class="font-mono text-xs bg-[#fbfaf7] border border-[#d4d1c9] px-1.5 py-0.5">X-API-Key</code> header for direct API access.
-              30 requests per minute per client (IPv4 or IPv6 /64).
-            </p>
-            <div class="space-y-2">
-              <div class="note-label">Request</div>
-              <pre class="paper-pre"><span class="text-[#7a7872]">// Headers</span>
+            <span class="note-label">Header: X-API-Key</span>
+          </div>
+
+          <div class="api-grid">
+            <div class="api-pane">
+              <div class="api-pane-head">
+                <h2 class="note-label text-[#141413]">Request</h2>
+                <button type="button" id="copy-curl-btn" class="mono-btn text-[10px] py-1 px-2.5">Copy cURL</button>
+              </div>
+              <pre class="paper-pre"><span class="token-muted">// Headers</span>
 Content-Type: application/json
 X-API-Key: aps_<span class="token-str">your_key_here</span>
 
-<span class="text-[#7a7872]">// Body</span>
+<span class="token-muted">// Body</span>
 {
   <span class="token-key">"url"</span>: <span class="token-str">"https://example.com"</span>
 }</pre>
             </div>
-            <div class="space-y-2">
-              <div class="note-label">Response</div>
+
+            <div class="api-pane">
+              <div class="api-pane-head">
+                <h2 class="note-label text-[#141413]">Response</h2>
+                <span class="note-label">200 OK</span>
+              </div>
               <pre class="paper-pre">{
   <span class="token-key">"blocked"</span>: <span class="token-bool">false</span>,
   <span class="token-key">"reason"</span>: <span class="token-str">"No phishing signals found."</span>,
   <span class="token-key">"score"</span>: <span class="token-num">0</span>,
   <span class="token-key">"signals"</span>: []
 }</pre>
-            </div>
-          </div>
-        </section>
-
-        <section id="get-key" class="space-y-5 scroll-mt-10">
-          <div class="note-label border-b border-[#e2dfd7] pb-2">03 // GET AN API KEY (FREE)</div>
-          <div class="border border-[#e2dfd7] p-6 space-y-5 bg-[#fbfaf7]">
-            <p class="text-sm text-[#3f3e3b] font-light leading-relaxed">
-              Keys are issued instantly. Store yours securely — it won't be shown again. Limits are per client, not per key.
-            </p>
-            <div class="space-y-4">
-              <button type="button" id="generate-btn" class="mono-btn-solid">
-                <span id="generate-label">Generate Key</span>
-              </button>
-              <div id="key-box" role="status" aria-live="polite"></div>
-              <div id="key-actions" class="hidden flex flex-wrap items-center gap-4">
-                <button type="button" id="copy-btn" class="mono-btn"><span>Copy Key</span></button>
-                <span class="note-label">⚠ save this — it won't be shown again</span>
-              </div>
-              <div id="key-error" class="hidden text-xs font-mono text-red-700"></div>
             </div>
           </div>
         </section>
@@ -153,6 +133,6 @@ X-API-Key: aps_<span class="token-str">your_key_here</span>
     </main>
   </div>
 
-  <script src="./js/aps-api.js"></script>
+  <script src="./js/aps-api.js?v=2"></script>
 </body>
 </html>
